@@ -81,7 +81,7 @@ const $=s=>document.querySelector(s),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)
 const sh=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 const sup=n=>String(n).replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]),sub=n=>String(n).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]);
 const gcd=(a,b)=>b?gcd(b,a%b):a,fr=(a,b)=>{const g=gcd(a,b);return a/g+'/'+b/g};
-const mk=(q,c,w,e)=>{c=String(c);const o=[c];w.map(String).forEach(x=>{if(!o.includes(x))o.push(x)});return{q,c,o:sh(o.slice(0,4)),e}};
+const mk=(q,c,w,e)=>{c=String(c);const o=[c];w.map(String).forEach(x=>{if(!o.includes(x))o.push(x)});['Não é possível determinar','Nenhuma das alternativas anteriores'].forEach(x=>{if(o.length<4&&!o.includes(x))o.push(x)});return{q,c,o:sh(o.slice(0,4)),e}};
 
 /* Pôneis originais, desenhados em SVG: corpo, crina, marca do talento, chifre opcional */
 const pony=(b,m,s,u)=>`<svg viewBox="0 -6 100 106" aria-hidden="true"><path d="M24 60C6 56 3 82 12 92c2-12 9-17 17-19z" fill="${m}"/><ellipse cx="44" cy="66" rx="27" ry="16" fill="${b}"/><g fill="${b}"><rect x="24" y="74" width="8" height="19" rx="4"/><rect x="34" y="74" width="8" height="19" rx="4"/><rect x="52" y="74" width="8" height="19" rx="4"/><rect x="62" y="74" width="8" height="19" rx="4"/><path d="M54 58 70 30 86 42 74 68z"/><circle cx="74" cy="34" r="17"/><path d="M62 22 59 4 74 16zM80 17 90 3 91 22z"/></g>${u?'<path d="M73 19 78-3 83 19z" fill="#ffe08a"/>':''}<ellipse cx="86" cy="43" rx="8" ry="6" fill="#fff" opacity=".35"/><path d="M62 18C44 22 38 46 48 64c3-16 9-22 18-26-4-6-5-12-4-20z" fill="${m}"/><circle cx="79" cy="33" r="4" fill="#2b2358"/><circle cx="80.5" cy="31.6" r="1.5" fill="#fff"/><circle cx="40" cy="66" r="5" fill="${s}"/></svg>`;
@@ -145,7 +145,7 @@ function render(){
   const selos=TP.filter((_,i)=>S.done[i*2]&&S.done[i*2+1]).length;
   const cur=plan()[0];
   $('#st').innerHTML=`<span>Sequência ${S.streak}</span><span>${S.xp} XP</span><span>Selos ${selos}/6</span>`;
-  let h=planCard()+tools();
+  let h=planCard()+`<details class="menu-estudos"><summary>Menu de estudo e configurações</summary><p>Escolha uma ferramenta quando precisar.</p>${tools()}</details><h2 class="titulo-trilha">Sua trilha de missões</h2>`;
   TP.forEach((t,i)=>{
     h+=`<section class="unit" style="--c:${t.c}"><div class="ub">${pn(t)}<div><h2>${t.n}</h2><p>com ${t.pn} · ${t.d}</p><span class="selo">${ST[S.diag[i]]}</span> <button class="selo" style="border:0;cursor:pointer;margin-left:6px" onclick="startTh(${i},null)">Ver teoria</button> ${S.done[i*2]&&S.done[i*2+1]?'<span class="selo">✦ Selo de talento</span>':''}</div></div>`;
     [0,1].forEach(l=>{
@@ -216,7 +216,7 @@ function planCard(){
   const nm=k=>`${TP[k>>1].n}, lição ${k%2+1}`,lb=['Hoje','Amanhã'];
   const rows=ds.map((x,d)=>`<div class="day"><b>${lb[d]||new Date(Date.now()+d*864e5).toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'numeric'})}</b><span>${x.map(nm).join(' + ')} · cerca de ${x.length*6} min</span></div>`).join('');
   const aviso=per*6>S.p.m?`<p>Para fechar tudo a tempo, seriam cerca de ${per*6} min por dia, mais que os ${S.p.m} que você escolheu. Se puder, aumente o tempo; se não, o plano já começa pelo que você mais precisa.</p>`:'';
-  return `<div class="card"><h2>Olá, ${esc(S.p.n)}!</h2><p>Faltam ${dias} ${dias==1?'dia':'dias'} para a prova. Sua meta é ${S.p.g} de 60 pontos.</p>${ds.length?`<h3 style="margin:14px 0 4px">Seu plano</h3>${rows}${aviso}<button class="pb" onclick="start(${ds[0][0]})">Fazer a próxima lição</button>`:'<p>Você já concluiu todas as lições. Use os dias que restam para revisar.</p>'}</div>`}
+  return `<div class="card"><h2>Olá, ${esc(S.p.n)}!</h2><p>Meta: ${S.p.g} de 60 pontos · ${dias} ${dias==1?'dia':'dias'} até a prova.</p>${ds.length?`<p><b>Próximo passo:</b> ${ds[0].map(nm).join(' + ')} · cerca de ${ds[0].length*6} min</p><button class="pb" onclick="start(${ds[0][0]})">Continuar estudando</button><details class="plano-detalhes"><summary>Ver o plano dos próximos dias</summary>${rows}${aviso}</details>`:'<p>Você já concluiu todas as lições. Use os dias que restam para revisar.</p>'}</div>`}
 const FC=[
 [['Volume do cubo de aresta a','V = a³'],['Área total do cubo de aresta a','A = 6a²'],['Volume do bloco com arestas a, b e c','V = a · b · c'],['Volume do cilindro de raio r e altura h','V = π · r² · h'],['Volume do cone de raio r e altura h','V = π · r² · h / 3'],['Volume da esfera de raio r','V = 4πr³ / 3']],
 [['Forma geral da função afim','f(x) = ax + b, com a ≠ 0'],['O que o coeficiente a indica?','A inclinação da reta: se a > 0 ela sobe, se a < 0 ela desce'],['O que é o b?','O valor de f(0): onde a reta corta o eixo y'],['Como achar a raiz?','Resolva ax + b = 0, então x = −b/a'],['Qual é o gráfico de uma função afim?','Uma reta']],
@@ -255,5 +255,5 @@ function thShow(){
 function thNext(){const it=Ls.it[Ls.i];if(it[0]&&Ls.st<it[1][1].length){Ls.st++;return thShow()}Ls.i++;Ls.st=0;if(Ls.i>=Ls.tot)return thFim();thShow()}
 function thFim(){const{t,k}=Ls;S.seen[t]=1;save();if(k!=null)return start(k);quit()}
 render();
-</script><script src="estudo.js"></script><script src="perfil.js"></script><script src="biblioteca.js"></script><script src="acessibilidade.js"></script><script src="pedagogia.js"></script>
+</script><script src="estudo.js"></script><script src="perfil.js"></script><script src="biblioteca.js"></script><script src="acessibilidade.js"></script><script src="pedagogia.js"></script><script src="clareza.js"></script>
 </html>
