@@ -65,7 +65,7 @@ footer button{background:none;border:0;text-decoration:underline}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
-<header><div class="top"><h1>Equestria Academy</h1><div id="st"></div></div></header>
+<header><div class="top"><h1>Equestria Academy</h1><div class="top-right"><div id="st"></div><button id="perfil-botao" class="perfil-botao" type="button" aria-label="Abrir meu perfil" onclick="abrirPerfil()"><span id="perfil-inicial">P</span><img id="perfil-foto" alt="" hidden></button></div></div></header>
 <main id="map"></main>
 <footer>O progresso fica salvo neste navegador. <button onclick="reset()">Reiniciar progresso</button></footer>
 
@@ -255,5 +255,5 @@ function thShow(){
 function thNext(){const it=Ls.it[Ls.i];if(it[0]&&Ls.st<it[1][1].length){Ls.st++;return thShow()}Ls.i++;Ls.st=0;if(Ls.i>=Ls.tot)return thFim();thShow()}
 function thFim(){const{t,k}=Ls;S.seen[t]=1;save();if(k!=null)return start(k);quit()}
 render();
-</script>
+</script><script src="estudo.js"></script><script src="perfil.js"></script><script src="biblioteca.js"></script>
 </html>
