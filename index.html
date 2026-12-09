@@ -185,7 +185,7 @@ function fim(win){
   const n=NODES[Ls.k],t=TP[n.t];$('#fb').hidden=true;$('#dk').hidden=true;$('#pb').style.width=win?'100%':$('#pb').style.width;
   if(!win){
     $('#qa').innerHTML=`<div class="res">${pn(t)}<h2>Acabaram as vidas</h2><p>${t.pn} acredita em você. Revise as explicações e tente de novo.</p><button class="pb" onclick="start(${Ls.k})">Tentar de novo</button><button class="pb alt" onclick="quit()">Voltar à trilha</button></div>`;return}
-  const stars=Ls.w==0?3:Ls.w<=2?2:1,xp=Math.max(10,10*Ls.tot-3*Ls.w),antes=TP.filter((_,i)=>S.done[i*2]&&S.done[i*2+1]).length;
+  const stars=3,xp=10*Ls.tot,antes=TP.filter((_,i)=>S.done[i*2]&&S.done[i*2+1]).length;
   S.done[Ls.k]=Math.max(S.done[Ls.k]||0,stars);S.xp+=xp;
   if(S.last!==today()){S.streak=S.last===yest()?S.streak+1:1;S.last=today()}
   save();
@@ -255,5 +255,5 @@ function thShow(){
 function thNext(){const it=Ls.it[Ls.i];if(it[0]&&Ls.st<it[1][1].length){Ls.st++;return thShow()}Ls.i++;Ls.st=0;if(Ls.i>=Ls.tot)return thFim();thShow()}
 function thFim(){const{t,k}=Ls;S.seen[t]=1;save();if(k!=null)return start(k);quit()}
 render();
-</script><script src="estudo.js"></script><script src="perfil.js"></script><script src="biblioteca.js"></script>
+</script><script src="estudo.js"></script><script src="perfil.js"></script><script src="biblioteca.js"></script><script src="acessibilidade.js"></script><script src="pedagogia.js"></script>
 </html>
